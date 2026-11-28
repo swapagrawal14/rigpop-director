@@ -1,7 +1,7 @@
 # Homingo Hack Days, Edition 01 — Submission draft
 
 **Track:** Agents · **Problem statement:** A1 — Software built for agents
-**Team:** Swapnil Agrawal (solo) · Pass ID HK26-F9QABM
+**Team:** Swapnil Agrawal (solo)
 
 ## Project title
 Rigpop Director
@@ -34,7 +34,7 @@ Rigpop Director turns the whole studio into an agent-native tool:
 - **One studio, many engines:** the planner picks an engine per scene from Swapnil's open-source engines:
   painted cutout characters with lip-sync and drawn gesture poses, motion doodle, hand-drawn whiteboard, and
   vidliboom cartoon episodes; 12 style packs; Hindi and English.
-- **Zero paid APIs:** free edge-tts voices (Hindi + English), ffmpeg render. An optional Cartesia provider
+- **No paid APIs required:** free edge-tts voices (Hindi + English), ffmpeg render. An optional Cartesia provider
   speaks in your own cloned voice, read from env, re-voiced in one command.
 
 ## How it fits A1 "Software built for agents"
