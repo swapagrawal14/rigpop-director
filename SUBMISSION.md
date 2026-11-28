@@ -56,5 +56,5 @@ job store, tests, CI, examples and demo. Earlier repos are used as dependencies 
 
 ## Links
 - Repo: https://github.com/swapagrawal14/rigpop-director
-- Demo video: [DEMO LINK PLACEHOLDER] (file in repo: `demo/demo.mp4`, ~80 s)
+- Demo video: https://github.com/swapagrawal14/rigpop-director/blob/main/demo/demo.mp4 (~79 s; also linked from release v0.1.0: https://github.com/swapagrawal14/rigpop-director/releases/tag/v0.1.0)
 - Examples: `examples/phone-vs-sleep-en/final.mp4` (English), `examples/night-brush-hi/final.mp4` (Hindi)
