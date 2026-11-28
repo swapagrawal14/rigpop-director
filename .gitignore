@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Render outputs and large intermediates (curated examples/ and demo/ are kept)
+rigpop-out/
+out/
+jobs/
+.cache/
+**/clips/
+**/_cache/
+*.wav
+draft.mp4

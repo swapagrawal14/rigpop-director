@@ -1,0 +1,187 @@
+{
+ "verdict": "PASS",
+ "score": 100,
+ "draft_score": 76,
+ "passes": [
+  {
+   "pass": 0,
+   "score": 76,
+   "notes": [
+    {
+     "scene": "s02",
+     "code": "LONG_HOLD",
+     "severity": "minor",
+     "evidence": {
+      "motion_mean": 1.669,
+      "still_ratio": 0.037,
+      "seconds": 4.54
+     },
+     "note": "s02 holds one framing for 4.5 s; push in slowly.",
+     "fix": {
+      "camera": "push"
+     },
+     "auto": true
+    },
+    {
+     "scene": "s03",
+     "code": "NO_ACTING",
+     "severity": "major",
+     "evidence": {
+      "motion_mean": 1.358,
+      "still_ratio": 0.085,
+      "seconds": 4.96
+     },
+     "note": "doodle-swapnil talks for 5.0 s without one gesture. Act it out pose-to-pose on the stressed words.",
+     "fix": {
+      "gestures": [
+       {
+        "word": 1,
+        "pose": "point",
+        "hold": 1.4
+       },
+       {
+        "word": 7,
+        "pose": "open",
+        "hold": 1.4
+       },
+       {
+        "word": 13,
+        "pose": "thumbs",
+        "hold": 1.4
+       }
+      ]
+     },
+     "auto": true
+    },
+    {
+     "scene": "s03",
+     "code": "LONG_HOLD",
+     "severity": "minor",
+     "evidence": {
+      "motion_mean": 1.358,
+      "still_ratio": 0.085,
+      "seconds": 4.96
+     },
+     "note": "s03 holds one framing for 5.0 s; push in slowly.",
+     "fix": {
+      "camera": "push"
+     },
+     "auto": true
+    },
+    {
+     "scene": "s04",
+     "code": "STATIC_SHOT",
+     "severity": "major",
+     "evidence": {
+      "motion_mean": 0.811,
+      "still_ratio": 0.227,
+      "seconds": 5.92
+     },
+     "note": "s04 sits still for too long (23% of frames barely move). Give it camera life and acting beats.",
+     "fix": {
+      "camera": "push"
+     },
+     "auto": true
+    }
+   ],
+   "rerendered": [
+    "s02",
+    "s03",
+    "s04"
+   ],
+   "loudness": {
+    "lufs": -14.5,
+    "true_peak": -1.3
+   }
+  },
+  {
+   "pass": 1,
+   "score": 100,
+   "notes": [],
+   "rerendered": [],
+   "loudness": {
+    "lufs": -14.5,
+    "true_peak": -1.3
+   }
+  }
+ ],
+ "scenes": {
+  "s01": {
+   "engine": "doodle",
+   "seconds": 3.38,
+   "frames": 81,
+   "motion_mean": 1.893,
+   "motion_p90": 4.195,
+   "still_ratio": 0.163,
+   "longest_frozen_s": 0.08,
+   "luma_mean": 206.6,
+   "black_ratio": 0.0
+  },
+  "s02": {
+   "engine": "cutout",
+   "seconds": 4.54,
+   "frames": 109,
+   "motion_mean": 2.371,
+   "motion_p90": 4.172,
+   "still_ratio": 0.009,
+   "longest_frozen_s": 0.0,
+   "luma_mean": 177.6,
+   "black_ratio": 0.0
+  },
+  "s03": {
+   "engine": "cutout",
+   "seconds": 4.96,
+   "frames": 119,
+   "motion_mean": 2.659,
+   "motion_p90": 4.444,
+   "still_ratio": 0.008,
+   "longest_frozen_s": 0.0,
+   "luma_mean": 178.4,
+   "black_ratio": 0.0
+  },
+  "s04": {
+   "engine": "whiteboard",
+   "seconds": 5.92,
+   "frames": 142,
+   "motion_mean": 1.231,
+   "motion_p90": 2.15,
+   "still_ratio": 0.014,
+   "longest_frozen_s": 0.04,
+   "luma_mean": 232.2,
+   "black_ratio": 0.0
+  },
+  "s05": {
+   "engine": "whiteboard",
+   "seconds": 4.46,
+   "frames": 107,
+   "motion_mean": 1.096,
+   "motion_p90": 1.886,
+   "still_ratio": 0.113,
+   "longest_frozen_s": 0.08,
+   "luma_mean": 233.6,
+   "black_ratio": 0.0
+  },
+  "s06": {
+   "engine": "doodle",
+   "seconds": 4.12,
+   "frames": 99,
+   "motion_mean": 1.663,
+   "motion_p90": 3.551,
+   "still_ratio": 0.204,
+   "longest_frozen_s": 0.08,
+   "luma_mean": 199.6,
+   "black_ratio": 0.0
+  }
+ },
+ "probe": {
+  "duration": 27.375,
+  "bytes": 6387106,
+  "width": 720,
+  "height": 1280
+ },
+ "loudness": {
+  "lufs": -14.5,
+  "true_peak": -1.3
+ },
+ "open_notes": []
+}

@@ -1,0 +1,231 @@
+[
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "method": "initialize",
+   "params": {
+    "protocolVersion": "2024-11-05",
+    "clientInfo": {
+     "name": "examples"
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 1,
+   "result": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+     "tools": {}
+    },
+    "serverInfo": {
+     "name": "rigpop-director",
+     "version": "0.1.0"
+    },
+    "instructions": "Agent-native video studio. Write narration lines, call storyboard (optional) then make_video, then get_job(wait_seconds=60) until done. Read open_notes."
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "method": "tools/call",
+   "params": {
+    "name": "lint_brief",
+    "arguments": {
+     "title": "रात को ब्रश क्यों ज़रूरी है?",
+     "language": "hi",
+     "aspect": "9:16",
+     "style": "rigpop-pop",
+     "characters": [
+      "doodle-swapnil"
+     ],
+     "voice": {
+      "provider": "cartesia",
+      "language": "hi"
+     },
+     "target_seconds": 30,
+     "script": [
+      {
+       "say": "रात को बिना ब्रश किए सो जाते हो? रुको!",
+       "engine": "doodle",
+       "prop": "tooth",
+       "headline": "रुको!"
+      },
+      {
+       "say": "नमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है।",
+       "headline": "खाना फंसा है"
+      },
+      {
+       "say": "और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।",
+       "headline": "रात = कीड़े"
+      },
+      {
+       "say": "स्टेप वन: दो मिनट तक, हल्के हाथ से, गोल गोल ब्रश करो।",
+       "engine": "whiteboard",
+       "prop": "toothbrush",
+       "headline": "2 मिनट ब्रश"
+      },
+      {
+       "say": "स्टेप टू: ब्रश के बाद कुल्ला मत करो, बस थूक दो।",
+       "engine": "whiteboard",
+       "prop": "water",
+       "headline": "कुल्ला नहीं"
+      },
+      {
+       "say": "आज रात से शुरू करो, और ये वीडियो किसी दोस्त को भेजो!",
+       "engine": "doodle",
+       "prop": "megaphone",
+       "headline": "आज रात से!"
+      }
+     ]
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 2,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n \"ok\": true,\n \"errors\": [],\n \"warnings\": [],\n \"language\": \"hi\",\n \"estimated_seconds\": 36.4,\n \"scenes\": 6\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "method": "tools/call",
+   "params": {
+    "name": "make_video",
+    "arguments": {
+     "title": "रात को ब्रश क्यों ज़रूरी है?",
+     "language": "hi",
+     "aspect": "9:16",
+     "style": "rigpop-pop",
+     "characters": [
+      "doodle-swapnil"
+     ],
+     "voice": {
+      "provider": "cartesia",
+      "language": "hi"
+     },
+     "target_seconds": 30,
+     "script": [
+      {
+       "say": "रात को बिना ब्रश किए सो जाते हो? रुको!",
+       "engine": "doodle",
+       "prop": "tooth",
+       "headline": "रुको!"
+      },
+      {
+       "say": "नमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है।",
+       "headline": "खाना फंसा है"
+      },
+      {
+       "say": "और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।",
+       "headline": "रात = कीड़े"
+      },
+      {
+       "say": "स्टेप वन: दो मिनट तक, हल्के हाथ से, गोल गोल ब्रश करो।",
+       "engine": "whiteboard",
+       "prop": "toothbrush",
+       "headline": "2 मिनट ब्रश"
+      },
+      {
+       "say": "स्टेप टू: ब्रश के बाद कुल्ला मत करो, बस थूक दो।",
+       "engine": "whiteboard",
+       "prop": "water",
+       "headline": "कुल्ला नहीं"
+      },
+      {
+       "say": "आज रात से शुरू करो, और ये वीडियो किसी दोस्त को भेजो!",
+       "engine": "doodle",
+       "prop": "megaphone",
+       "headline": "आज रात से!"
+      }
+     ]
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 3,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n \"id\": \"20261127-184426-958a46\",\n \"status\": \"queued\",\n \"mode\": \"final\",\n \"dir\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46\",\n \"parent\": null,\n \"progress\": [],\n \"next\": \"call get_job again with wait_seconds=60\"\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "method": "tools/call",
+   "params": {
+    "name": "get_job",
+    "arguments": {
+     "job_id": "20261127-184426-958a46",
+     "wait_seconds": 60
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 4,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n \"id\": \"20261127-184426-958a46\",\n \"status\": \"running\",\n \"mode\": \"final\",\n \"dir\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46\",\n \"parent\": null,\n \"progress\": [\n  {\n   \"t\": 37.6,\n   \"msg\": \"pass 0: score 76 with 4 notes\",\n   \"stage\": \"critic\",\n   \"score\": 76\n  },\n  {\n   \"t\": 44.7,\n   \"msg\": \"rendered s02 (cutout) in 7.1 s\",\n   \"stage\": \"render\",\n   \"scene\": \"s02\"\n  },\n  {\n   \"t\": 52.4,\n   \"msg\": \"rendered s03 (cutout) in 7.7 s\",\n   \"stage\": \"render\",\n   \"scene\": \"s03\"\n  },\n  {\n   \"t\": 57.0,\n   \"msg\": \"rendered s04 (whiteboard) in 4.6 s\",\n   \"stage\": \"render\",\n   \"scene\": \"s04\"\n  },\n  {\n   \"t\": 60.1,\n   \"msg\": \"pass 1: score 100 with 0 notes\",\n   \"stage\": \"critic\",\n   \"score\": 100\n  }\n ],\n \"next\": \"call get_job again with wait_seconds=60\"\n}"
+     }
+    ],
+    "isError": false
+   }
+  }
+ },
+ {
+  "request": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "method": "tools/call",
+   "params": {
+    "name": "get_job",
+    "arguments": {
+     "job_id": "20261127-184426-958a46",
+     "wait_seconds": 60
+    }
+   }
+  },
+  "response": {
+   "jsonrpc": "2.0",
+   "id": 5,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\n \"id\": \"20261127-184426-958a46\",\n \"status\": \"done\",\n \"mode\": \"final\",\n \"dir\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46\",\n \"parent\": null,\n \"result\": {\n  \"ok\": true,\n  \"mode\": \"final\",\n  \"title\": \"रात को ब्रश क्यों ज़रूरी है?\",\n  \"description\": \"रात को बिना ब्रश किए सो जाते हो? रुको!\\n\\nनमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है। और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।\\n\\nMade with Rigpop Director, an agent-native video studio.\",\n  \"hashtags\": [\n   \"#hindi\",\n   \"#animation\",\n   \"#reels\",\n   \"#shorts\",\n   \"#rigpop\",\n   \"#toothbrush\",\n   \"#clock\",\n   \"#tooth\",\n   \"#water\",\n   \"#megaphone\"\n  ],\n  \"words\": 70,\n  \"deliverables\": {\n   \"video\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/final.mp4\",\n   \"before_after\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/before_after.mp4\",\n   \"draft\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/draft.mp4\",\n   \"thumbnail\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/thumbnail.jpg\",\n   \"captions\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/captions.srt\",\n   \"director_notes\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/director_notes.md\",\n   \"qa_report\": \"/workspace/work/rd-home/jobs/20261127-184426-958a46/qa_report.json\"\n  },\n  \"seconds\": 27.38,\n  \"engines_used\": [\n   \"cutout\",\n   \"doodle\",\n   \"whiteboard\"\n  ],\n  \"language\": \"hi\",\n  \"aspect\": \"9:16\",\n  \"qa\": {\n   \"verdict\": \"PASS\",\n   \"score\": 100,\n   \"draft_score\": 76\n  },\n  \"open_notes\": [],\n  \"render_seconds\": 65.4,\n  \"voice_provider\": \"cartesia\"\n },\n \"director_notes_md\": \"# Director's notes\\n\\n## Pass 0: score 76 (NEEDS_WORK)\\n- **LONG_HOLD** [s02] s02 holds one framing for 4.5 s; push in slowly. _(auto-fixed next pass)_\\n- **NO_ACTING** [s03] doodle-swapnil talks for 5.0 s without one gesture. Act it out pose-to-pose on the stressed words. _(auto-fixed next pass)_\\n- **LONG_HOLD** [s03] s03 holds one framing for 5.0 s; push in slowly. _(auto-fixed next pass)_\\n- **STATIC_SHOT** [s04] s04 sits still for too long (23% of frames barely move). Give it camera life and acting beats. _(auto-fixed next pass)_\\n- Re-rendered: s02, s03, s04\\n\\n## Pass 1: score 100 (PASS)\\n- Clean. Nothing to fix.\\n\"\n}"
+     },
+     {
+      "type": "image",
+      "data": "<image omitted>",
+      "mimeType": "image/jpeg"
+     }
+    ],
+    "isError": false
+   }
+  }
+ }
+]

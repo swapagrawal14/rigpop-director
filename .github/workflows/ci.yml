@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: System packages (ffmpeg for encode/loudnorm, fribidi + harfbuzz for Devanagari shaping)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg libfribidi0 libharfbuzz0b
+      - name: Install (numpy, pillow, opencv-python-headless, scipy, edge-tts, pytest)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[test]"
+      - name: Smoke check imports and catalog
+        run: python -m rigpop_director styles > /dev/null && python -m rigpop_director engines
+      - name: Tests (renders real MP4s with the offline 'silent' voice)
+        run: pytest -q

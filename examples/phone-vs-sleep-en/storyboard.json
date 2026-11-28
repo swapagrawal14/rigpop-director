@@ -1,0 +1,171 @@
+{
+ "version": 1,
+ "title": "Your phone vs your sleep",
+ "language": "en",
+ "aspect": "9:16",
+ "style": "rigpop-pop",
+ "voice": {
+  "provider": "edge"
+ },
+ "fps": 24,
+ "hd": false,
+ "captions": true,
+ "music": true,
+ "seed": 7,
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "hook",
+   "say": "Your phone is stealing your sleep. Here's the fix.",
+   "engine": "doodle",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "PHONE vs SLEEP",
+   "props": [
+    "phone"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "asked for by the caller",
+   "revisions": [
+    "LONG_HOLD",
+    "CAPTION_OVERFLOW"
+   ]
+  },
+  {
+   "id": "s02",
+   "role": "body",
+   "say": "Hey Aarav, why are you still scrolling at two AM?",
+   "engine": "cutout",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "2 AM?!",
+   "props": [
+    "bulb",
+    "clock"
+   ],
+   "camera": "push",
+   "caption_words": 5,
+   "why": "dialogue between characters",
+   "partner": "aarav",
+   "gestures": [
+    {
+     "word": 0,
+     "pose": "wave"
+    }
+   ],
+   "revisions": [
+    "LONG_HOLD"
+   ]
+  },
+  {
+   "id": "s03",
+   "role": "body",
+   "say": "Just one more reel, didi. Then I'll sleep, promise.",
+   "engine": "cutout",
+   "style": "rigpop-pop",
+   "speaker": "aarav",
+   "headline": "ONE MORE REEL",
+   "props": [
+    "phone"
+   ],
+   "camera": "push",
+   "caption_words": 5,
+   "why": "dialogue between characters",
+   "partner": null,
+   "gestures": [
+    {
+     "word": 1,
+     "pose": "point",
+     "hold": 1.4
+    },
+    {
+     "word": 7,
+     "pose": "open",
+     "hold": 1.4
+    }
+   ],
+   "revisions": [
+    "NO_ACTING",
+    "LONG_HOLD",
+    "SAME_ENGINE_RUN"
+   ]
+  },
+  {
+   "id": "s04",
+   "role": "body",
+   "say": "That's exactly what you said an hour ago!",
+   "engine": "cutout",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "AN HOUR AGO",
+   "props": [],
+   "camera": "static",
+   "caption_words": 3,
+   "why": "dialogue between characters",
+   "partner": "aarav",
+   "gestures": [
+    {
+     "word": 2,
+     "pose": "open"
+    }
+   ],
+   "revisions": [
+    "CAPTION_OVERFLOW"
+   ]
+  },
+  {
+   "id": "s05",
+   "role": "body",
+   "say": "Step one: park your phone across the room before bed.",
+   "engine": "whiteboard",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "PHONE AWAY",
+   "props": [
+    "phone"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "asked for by the caller",
+   "revisions": [
+    "LONG_HOLD",
+    "CAPTION_OVERFLOW"
+   ]
+  },
+  {
+   "id": "s06",
+   "role": "body",
+   "say": "Step two: swap the scroll for ten pages of a book.",
+   "engine": "whiteboard",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "10 PAGES",
+   "props": [
+    "books"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "asked for by the caller",
+   "revisions": [
+    "LONG_HOLD",
+    "CAPTION_OVERFLOW"
+   ]
+  },
+  {
+   "id": "s07",
+   "role": "cta",
+   "say": "Try it tonight, and tell me how you slept!",
+   "engine": "doodle",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "TRY IT TONIGHT",
+   "props": [
+    "star"
+   ],
+   "camera": "static",
+   "caption_words": 5,
+   "why": "asked for by the caller"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "mode": "final",
+ "title": "Your phone vs your sleep",
+ "description": "Your phone is stealing your sleep. Here's the fix.\n\nHey Aarav, why are you still scrolling at two AM? Just one more reel, didi. Then I'll sleep, promise.\n\nMade with Rigpop Director, an agent-native video studio.",
+ "hashtags": [
+  "#animation",
+  "#explainer",
+  "#reels",
+  "#shorts",
+  "#rigpop",
+  "#bulb",
+  "#books",
+  "#clock",
+  "#star",
+  "#phone"
+ ],
+ "words": 66,
+ "seconds": 35.21,
+ "engines_used": [
+  "cutout",
+  "doodle",
+  "whiteboard"
+ ],
+ "language": "en",
+ "aspect": "9:16",
+ "qa": {
+  "verdict": "PASS",
+  "score": 100,
+  "draft_score": 48
+ },
+ "open_notes": [],
+ "render_seconds": 14.3,
+ "voice_provider": "edge",
+ "deliverables": {
+  "video": "final.mp4",
+  "before_after": "before_after.mp4",
+  "draft": "draft.mp4",
+  "thumbnail": "thumbnail.jpg",
+  "captions": "captions.srt",
+  "director_notes": "director_notes.md",
+  "qa_report": "qa_report.json"
+ }
+}

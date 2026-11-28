@@ -1,0 +1,18 @@
+{
+  "title": "Your phone vs your sleep",
+  "language": "en",
+  "aspect": "9:16",
+  "style": "rigpop-pop",
+  "characters": ["doodle-swapnil", "aarav"],
+  "voice": {"provider": "edge"},
+  "target_seconds": 32,
+  "script": [
+    {"say": "Your phone is stealing your sleep. Here's the fix.", "engine": "doodle", "prop": "phone", "headline": "PHONE vs SLEEP"},
+    {"say": "Hey Aarav, why are you still scrolling at two AM?", "speaker": "doodle-swapnil", "headline": "2 AM?!"},
+    {"say": "Just one more reel, didi. Then I'll sleep, promise.", "speaker": "aarav", "headline": "ONE MORE REEL"},
+    {"say": "That's exactly what you said an hour ago!", "speaker": "doodle-swapnil", "headline": "AN HOUR AGO"},
+    {"say": "Step one: park your phone across the room before bed.", "engine": "whiteboard", "prop": "phone", "headline": "PHONE AWAY"},
+    {"say": "Step two: swap the scroll for ten pages of a book.", "engine": "whiteboard", "prop": "books", "headline": "10 PAGES"},
+    {"say": "Try it tonight, and tell me how you slept!", "engine": "doodle", "prop": "star", "headline": "TRY IT TONIGHT"}
+  ]
+}

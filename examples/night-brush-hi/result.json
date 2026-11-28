@@ -1,0 +1,44 @@
+{
+ "ok": true,
+ "mode": "final",
+ "title": "रात को ब्रश क्यों ज़रूरी है?",
+ "description": "रात को बिना ब्रश किए सो जाते हो? रुको!\n\nनमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है। और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।\n\nMade with Rigpop Director, an agent-native video studio.",
+ "hashtags": [
+  "#hindi",
+  "#animation",
+  "#reels",
+  "#shorts",
+  "#rigpop",
+  "#toothbrush",
+  "#clock",
+  "#tooth",
+  "#water",
+  "#megaphone"
+ ],
+ "words": 70,
+ "seconds": 27.38,
+ "engines_used": [
+  "cutout",
+  "doodle",
+  "whiteboard"
+ ],
+ "language": "hi",
+ "aspect": "9:16",
+ "qa": {
+  "verdict": "PASS",
+  "score": 100,
+  "draft_score": 76
+ },
+ "open_notes": [],
+ "render_seconds": 65.4,
+ "voice_provider": "cartesia",
+ "deliverables": {
+  "video": "final.mp4",
+  "before_after": "before_after.mp4",
+  "draft": "draft.mp4",
+  "thumbnail": "thumbnail.jpg",
+  "captions": "captions.srt",
+  "director_notes": "director_notes.md",
+  "qa_report": "qa_report.json"
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "title": "रात को ब्रश क्यों ज़रूरी है?",
+ "language": "hi",
+ "aspect": "9:16",
+ "style": "rigpop-pop",
+ "voice": {
+  "provider": "cartesia",
+  "language": "hi"
+ },
+ "fps": 24,
+ "hd": false,
+ "captions": true,
+ "music": true,
+ "seed": 7,
+ "scenes": [
+  {
+   "id": "s01",
+   "role": "hook",
+   "say": "रात को बिना ब्रश किए सो जाते हो? रुको!",
+   "engine": "doodle",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "रुको!",
+   "props": [
+    "tooth"
+   ],
+   "camera": "static",
+   "caption_words": 3,
+   "why": "asked for by the caller"
+  },
+  {
+   "id": "s02",
+   "role": "body",
+   "say": "नमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है।",
+   "engine": "cutout",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "खाना फंसा है",
+   "props": [
+    "tooth"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "a host says it to camera",
+   "gestures": [
+    {
+     "word": 0,
+     "pose": "wave"
+    }
+   ],
+   "revisions": [
+    "LONG_HOLD"
+   ]
+  },
+  {
+   "id": "s03",
+   "role": "body",
+   "say": "और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।",
+   "engine": "cutout",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "रात = कीड़े",
+   "props": [
+    "clock"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "a host says it to camera",
+   "gestures": [
+    {
+     "word": 1,
+     "pose": "point",
+     "hold": 1.4
+    },
+    {
+     "word": 7,
+     "pose": "open",
+     "hold": 1.4
+    },
+    {
+     "word": 13,
+     "pose": "thumbs",
+     "hold": 1.4
+    }
+   ],
+   "revisions": [
+    "NO_ACTING",
+    "LONG_HOLD"
+   ]
+  },
+  {
+   "id": "s04",
+   "role": "body",
+   "say": "स्टेप वन: दो मिनट तक, हल्के हाथ से, गोल गोल ब्रश करो।",
+   "engine": "whiteboard",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "2 मिनट ब्रश",
+   "props": [
+    "toothbrush"
+   ],
+   "camera": "push",
+   "caption_words": 3,
+   "why": "asked for by the caller",
+   "revisions": [
+    "STATIC_SHOT"
+   ]
+  },
+  {
+   "id": "s05",
+   "role": "body",
+   "say": "स्टेप टू: ब्रश के बाद कुल्ला मत करो, बस थूक दो।",
+   "engine": "whiteboard",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "कुल्ला नहीं",
+   "props": [
+    "water"
+   ],
+   "camera": "static",
+   "caption_words": 3,
+   "why": "asked for by the caller"
+  },
+  {
+   "id": "s06",
+   "role": "cta",
+   "say": "आज रात से शुरू करो, और ये वीडियो किसी दोस्त को भेजो!",
+   "engine": "doodle",
+   "style": "rigpop-pop",
+   "speaker": "doodle-swapnil",
+   "headline": "आज रात से!",
+   "props": [
+    "megaphone"
+   ],
+   "camera": "static",
+   "caption_words": 3,
+   "why": "asked for by the caller"
+  }
+ ]
+}

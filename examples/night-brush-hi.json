@@ -1,0 +1,17 @@
+{
+  "title": "रात को ब्रश क्यों ज़रूरी है?",
+  "language": "hi",
+  "aspect": "9:16",
+  "style": "rigpop-pop",
+  "characters": ["doodle-swapnil"],
+  "voice": {"provider": "cartesia", "language": "hi"},
+  "target_seconds": 30,
+  "script": [
+    {"say": "रात को बिना ब्रश किए सो जाते हो? रुको!", "engine": "doodle", "prop": "tooth", "headline": "रुको!"},
+    {"say": "नमस्ते! दिन भर का खाना दांतों के बीच फंसा रह जाता है।", "headline": "खाना फंसा है"},
+    {"say": "और रात में मुंह सूख जाता है, तो कीड़े और तेज़ी से बढ़ते हैं।", "headline": "रात = कीड़े"},
+    {"say": "स्टेप वन: दो मिनट तक, हल्के हाथ से, गोल गोल ब्रश करो।", "engine": "whiteboard", "prop": "toothbrush", "headline": "2 मिनट ब्रश"},
+    {"say": "स्टेप टू: ब्रश के बाद कुल्ला मत करो, बस थूक दो।", "engine": "whiteboard", "prop": "water", "headline": "कुल्ला नहीं"},
+    {"say": "आज रात से शुरू करो, और ये वीडियो किसी दोस्त को भेजो!", "engine": "doodle", "prop": "megaphone", "headline": "आज रात से!"}
+  ]
+}

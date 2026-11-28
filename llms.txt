@@ -1,0 +1,24 @@
+# Rigpop Director
+
+> Agent-native video studio. An AI agent sends a short script (Hindi or English); it gets back a finished
+> animated MP4 (painted cutout characters, motion doodle, hand-drawn whiteboard) with voice, word-by-word
+> captions, thumbnail, title, description, hashtags, SRT and a QA report. It watches its own draft, writes
+> director's notes and re-renders the weak scenes before it answers. Free voices, no paid APIs, MIT.
+
+## Interfaces
+- MCP (stdio): `python3 -m rigpop_director.mcp_server` - tools: guide, list_engines, list_styles, list_characters, list_props, lint_brief, storyboard, make_video, get_job, revise_video, list_jobs
+- HTTP: `rigpop-director serve` - POST /v1/lint, POST /v1/storyboard, POST /v1/videos, GET /v1/jobs/{id}?wait=60, GET /v1/jobs/{id}/files/{name}, POST /v1/jobs/{id}/revise, GET /openapi.json
+- CLI: `rigpop-director make request.json -o out/`, `rigpop-director say "line 1" "line 2"`, `rigpop-director lint request.json`, `rigpop-director revoice out/ --voice cartesia`
+
+## Minimal request
+{"script": ["Hook line.", "Point one.", "Point two.", "Call to action."], "aspect": "9:16", "language": "auto"}
+
+## Docs
+- [SKILL.md](SKILL.md): how to write scripts it renders well, engines, critic codes, errors
+- [README.md](README.md): quickstart, MCP config, architecture
+- [examples/](examples/): requests and rendered MP4s
+
+## Rules for agents
+- Lint first; every error has a concrete `fix`.
+- Everything in `say` is spoken. 4-8 lines, 6-20 words each.
+- Poll get_job with wait_seconds; read `open_notes` and fix them with revise_video.
