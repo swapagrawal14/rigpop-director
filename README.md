@@ -70,6 +70,17 @@ curl -s localhost:8787/v1/jobs/<id>/revise -d '{"patch": {"s03": {"engine": "doo
 
 `GET /openapi.json`, `GET /llms.txt`, `GET /v1/engines|styles|characters|props|voices`.
 
+**Auth.** The server binds to `127.0.0.1` by default. Set `RIGPOP_TOKEN` and every route except `GET /` and
+`/llms.txt` needs `Authorization: Bearer $RIGPOP_TOKEN` (compared in constant time). It refuses to bind to any
+non-loopback address (`--host 0.0.0.0`) unless `RIGPOP_TOKEN` is set. Scene ids and job ids are validated
+(`^[a-z0-9][a-z0-9_-]{0,39}$` for scenes) and every clip and job file path is checked to stay inside its base
+directory.
+
+```bash
+RIGPOP_TOKEN=$(openssl rand -hex 24) rigpop-director serve --host 0.0.0.0
+curl -s -H "Authorization: Bearer $RIGPOP_TOKEN" host:8787/v1/jobs
+```
+
 ```bash
 rigpop-director lint request.json            # exit 2 + JSON errors with fixes
 rigpop-director storyboard request.json      # storyboard.json + contact sheet, no render
@@ -90,8 +101,15 @@ rigpop-director engines fetch vidliboom      # install one of the external engin
    words per second, shot rhythm, loudness and true peak. It writes notes like
    `{"code": "NO_ACTING", "scene": "s03", "evidence": {...}, "fix": {"gestures": [...]}, "auto": true}`.
 4. **Re-render only the weak scenes** (content-hashed clip cache), re-join, re-check. Up to `max_passes`.
-5. **Return** the final cut, the before/after, the score history (draft 48 -> 100 in the English example) and
-   `open_notes`: things only the agent can fix ("this line is too dense, rewrite it shorter").
+5. **Return** the final cut, the before/after, the rule-score history (draft 48 -> 100 *rule score* in the English
+   example) and `open_notes`: things only the agent can fix ("this line is too dense, rewrite it shorter").
+
+The **rule score** (`qa.rule_score`; `qa.score` is kept as an alias) is 100 minus penalties from the critic's own
+rules, and the same rules drive the auto-fixes, so 48 -> 100 means "every rule the critic checks is now
+satisfied", not an independent quality grade. The independent check is **`output_probe`**: after the cut is
+final, `rigpop_director/probe.py` measures the delivered MP4 with ffmpeg/ffprobe only (black or blank frames,
+frozen frames, silence gaps, A/V duration drift, resolution/fps vs the storyboard) and reports pass/fail per
+check. It never feeds the auto-fix loop. Run it on any file: `python -m rigpop_director.probe final.mp4 storyboard.json`.
 
 ## 🧩 One studio, many engines
 
@@ -154,13 +172,15 @@ you don't have a Cartesia key). The 80-second demo: [`demo/demo.mp4`](demo/demo.
 
 ## 🧪 Tests
 
-`pytest -q` runs 39 tests, including real end-to-end renders with the offline voice, the MCP handshake, the HTTP
-API and the critic loop. CI installs ffmpeg and every Python dependency (numpy, pillow, opencv-headless,
+`pytest -q` runs 79 tests, including real end-to-end renders with the offline voice, the MCP handshake, the HTTP
+API and its token auth, scene-id and path-containment checks, the critic loop, a revise that must reuse cached
+scenes, and the independent output probe. `RIGPOP_LIVE=1 pytest -q -m live` adds live edge-tts voice tests
+(skipped by default because they need the network). CI installs ffmpeg and every Python dependency (numpy, pillow, opencv-headless,
 scipy, edge-tts).
 
 ## 🙏 Credits
 
-Built by **Swapnil Agrawal** (BDS intern, author, AI builder) for **Homingo Hack Days, Edition 01 — Agents track,
+Built by **Dr. Swapnil Agrawal** (BDS, author, AI builder) for **Homingo Hack Days, Edition 01 — Agents track,
 A1 "Software built for agents"**. The director layer (planner, critic loop, storyboard-first mode, MCP / HTTP /
 CLI, job store, deliverables) is new code written during the build phase (from 21 Nov 2026).
 

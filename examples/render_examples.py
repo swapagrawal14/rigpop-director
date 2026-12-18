@@ -78,7 +78,7 @@ def main(paths):
         keep["deliverables"] = {k: os.path.basename(v) for k, v in res["deliverables"].items()}
         json.dump(keep, open(os.path.join(dst, "result.json"), "w"), ensure_ascii=False, indent=1)
         json.dump(m.log, open(os.path.join(dst, "mcp_transcript.json"), "w"), ensure_ascii=False, indent=1)
-        print(name, "done:", res["seconds"], "s, score", res["qa"], flush=True)
+        print(name, "done:", res["seconds"], "s, rule score", res["qa"], "probe pass", res.get("output_probe", {}).get("pass"), flush=True)
         m.log = []
 
 

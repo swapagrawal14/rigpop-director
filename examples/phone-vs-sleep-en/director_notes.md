@@ -1,6 +1,6 @@
 # Director's notes
 
-## Pass 0: score 48 (NEEDS_WORK)
+## Pass 0: rule score 48 (NEEDS_WORK)
 - **LONG_HOLD** [s01] s01 holds one framing for 5.5 s; push in slowly. _(auto-fixed next pass)_
 - **CAPTION_OVERFLOW** [s01] Captions in s01 had to shrink or wrap; show fewer words at a time. _(auto-fixed next pass)_
 - **LONG_HOLD** [s02] s02 holds one framing for 5.0 s; push in slowly. _(auto-fixed next pass)_
@@ -14,5 +14,5 @@
 - **SAME_ENGINE_RUN** [s03] Three two-shots in a row; cut to a close single on aarav in s03. _(auto-fixed next pass)_
 - Re-rendered: s01, s02, s03, s04, s05, s06
 
-## Pass 1: score 100 (PASS)
+## Pass 1: rule score 100 (PASS)
 - Clean. Nothing to fix.

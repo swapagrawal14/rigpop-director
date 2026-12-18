@@ -29,7 +29,11 @@ Rigpop Director turns the whole studio into an agent-native tool:
 - **Director's-notes loop (signature feature):** after the draft, a critic measures every scene (motion energy,
   frozen stretches, scene length, caption fit, words per second, shot rhythm, loudness, true peak), writes notes
   with evidence and a fix, re-renders only the weak scenes, and returns a before/after. In the English example the
-  draft scored 48 and the final 100. Notes it can't fix itself (e.g. "this line is too dense, rewrite it") come
+  draft's rule score was 48 and the final's 100 (a *rule* score: the critic's own rules, which also drive the
+  auto-fixes).
+- **Independent output probe:** a separate ffmpeg/ffprobe check of the delivered MP4 (black or blank frames,
+  frozen frames, silence gaps, A/V drift, resolution/fps vs the storyboard), reported as `output_probe` with
+  pass/fail per check. It does not feed the auto-fix loop; both shipped examples pass it. Notes it can't fix itself (e.g. "this line is too dense, rewrite it") come
   back to the agent as `open_notes`.
 - **One studio, many engines:** the planner picks an engine per scene from Swapnil's open-source engines:
   painted cutout characters with lip-sync and drawn gesture poses, motion doodle, hand-drawn whiteboard, and
