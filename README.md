@@ -180,7 +180,7 @@ scipy, edge-tts).
 
 ## 🙏 Credits
 
-Built by **Swapnil Agrawal** (BDS intern, author, AI builder) for **Homingo Hack Days, Edition 01 — Agents track,
+Built by **Dr. Swapnil Agrawal** (BDS, author, AI builder) for **Homingo Hack Days, Edition 01 — Agents track,
 A1 "Software built for agents"**. The director layer (planner, critic loop, storyboard-first mode, MCP / HTTP /
 CLI, job store, deliverables) is new code written during the build phase (from 21 Nov 2026).
 
