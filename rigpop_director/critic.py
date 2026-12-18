@@ -4,6 +4,10 @@ Every note is machine-readable:
     {"scene": "s03", "code": "STATIC_SHOT", "severity": "major", "evidence": {...},
      "note": "human sentence", "fix": {"camera": "push", "gestures": [...]}, "auto": true}
 
+The number this produces is a RULE score: the same rules decide the auto-fixes and the penalty, so it measures
+"how many of our own rules are still broken", not independent quality. It is reported as `rule_score` (`score` is
+kept as a backward-compatible alias). The independent check of the delivered file is probe.py.
+
 `auto` notes carry a storyboard patch the director applies by itself on the next pass (only those scenes are
 re-rendered). Advisory notes (`auto: false`) are for the calling agent: they need new words or a new choice.
 """
@@ -151,7 +155,7 @@ def review(storyboard, scenes_meta, final_audio=None, target_seconds=None):
     per_scene = {}
     for sc in sc_list:
         per_scene[sc["id"]] = max(0, 100 - sum(PENALTY[n["severity"]] * 2 for n in uniq if n["scene"] == sc["id"]))
-    return {"score": score, "scene_scores": per_scene, "notes": uniq,
+    return {"rule_score": score, "score": score, "scene_scores": per_scene, "notes": uniq,
             "auto_fixable": sum(1 for n in uniq if n["auto"]),
             "verdict": "PASS" if score >= 80 and not any(n["severity"] == "major" for n in uniq) else "NEEDS_WORK"}
 
@@ -181,7 +185,7 @@ def apply_notes(storyboard, report):
 def notes_markdown(passes):
     out = ["# Director's notes", ""]
     for p in passes:
-        out.append(f"## Pass {p['pass']}: score {p['report']['score']} ({p['report']['verdict']})")
+        out.append(f"## Pass {p['pass']}: rule score {p['report']['rule_score']} ({p['report']['verdict']})")
         if not p["report"]["notes"]:
             out.append("- Clean. Nothing to fix.")
         for n in p["report"]["notes"]:
@@ -191,4 +195,6 @@ def notes_markdown(passes):
         if p.get("rerendered"):
             out.append(f"- Re-rendered: {', '.join(p['rerendered'])}")
         out.append("")
+    out.append("_Rule score = 100 minus penalties from the critic's own rules (the same rules that drive the "
+               "auto-fixes). The independent check of the final file is `output_probe` in qa_report.json._")
     return "\n".join(out)

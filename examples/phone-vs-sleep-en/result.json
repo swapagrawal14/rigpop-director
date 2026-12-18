@@ -26,8 +26,59 @@
  "aspect": "9:16",
  "qa": {
   "verdict": "PASS",
+  "rule_score": 100,
+  "draft_rule_score": 48,
   "score": 100,
   "draft_score": 48
+ },
+ "output_probe": {
+  "pass": true,
+  "failed": [],
+  "checks": {
+   "black_or_blank": {
+    "pass": true,
+    "ratio": 0.0,
+    "max_ratio": 0.05,
+    "black_seconds": 0,
+    "black_segments": [],
+    "blank_frames": 0,
+    "frames": 845
+   },
+   "frozen": {
+    "pass": true,
+    "longest_seconds": 0.0,
+    "max_seconds": 2.0,
+    "ratio": 0.0,
+    "max_ratio": 0.15,
+    "segments": []
+   },
+   "silence": {
+    "pass": true,
+    "longest_gap_seconds": 0.0,
+    "max_gap_seconds": 1.5,
+    "gaps": []
+   },
+   "av_drift": {
+    "pass": true,
+    "video_seconds": 35.208,
+    "audio_seconds": 35.2,
+    "drift_seconds": 0.008,
+    "max_drift_seconds": 0.1
+   },
+   "format": {
+    "pass": true,
+    "expected": {
+     "width": 720,
+     "height": 1280,
+     "fps": 24.0
+    },
+    "actual": {
+     "width": 720,
+     "height": 1280,
+     "fps": 24.0
+    }
+   }
+  }
  },
  "open_notes": [],
  "render_seconds": 14.3,

@@ -16,6 +16,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from . import __version__, audio as A, brief as B, catalog, critic, planner, tts
+from . import probe as output_probe
 from .errors import DirectorError, issue
 from .safepath import safe_join
 from .render import common as C
@@ -416,8 +417,8 @@ def make(request, out_dir, cb=None):
         entry = {"pass": p, "report": rep, "video": target, "seconds": asm["seconds"], "storyboard": cur,
                  "metas": metas, "timeline": asm["timeline"], "loudness": loud}
         passes.append(entry)
-        _log(cb, f"pass {p}: score {rep['score']} with {len(rep['notes'])} notes", stage="critic",
-             score=rep["score"])
+        _log(cb, f"pass {p}: rule score {rep['rule_score']} with {len(rep['notes'])} notes", stage="critic",
+             rule_score=rep["rule_score"], score=rep["rule_score"])
         if p == max_passes or rep["auto_fixable"] == 0:
             break
         nxt, changed = critic.apply_notes(cur, rep)
@@ -426,14 +427,12 @@ def make(request, out_dir, cb=None):
         entry["applied"] = True
         entry["rerendered"] = changed
         cur = nxt
-    best = max(passes, key=lambda e: (e["report"]["score"], e["pass"]))
+    best = max(passes, key=lambda e: (e["report"]["rule_score"], e["pass"]))
     shutil.copy(best["video"], final_path)
-    if best["pass"] == 0:
-        pass
     deliver = {"video": final_path}
     if len(passes) > 1:
         ba = os.path.join(out_dir, "before_after.mp4")
-        before_after(draft_path, final_path, ba, W, H, passes[0]["report"]["score"], best["report"]["score"])
+        before_after(draft_path, final_path, ba, W, H, passes[0]["report"]["rule_score"], best["report"]["rule_score"])
         deliver["before_after"] = ba
         deliver["draft"] = draft_path
     sb_final = best["storyboard"]
@@ -448,20 +447,37 @@ def make(request, out_dir, cb=None):
     notes_md = os.path.join(out_dir, "director_notes.md")
     open(notes_md, "w", encoding="utf-8").write(critic.notes_markdown(passes))
     deliver["director_notes"] = notes_md
-    qa = {"verdict": best["report"]["verdict"], "score": best["report"]["score"],
-          "draft_score": passes[0]["report"]["score"], "passes": [
-              {"pass": e["pass"], "score": e["report"]["score"], "notes": e["report"]["notes"],
-               "rerendered": e.get("rerendered", []), "loudness": e["loudness"]} for e in passes],
-          "scenes": {sid: {"engine": m["engine"], "seconds": round(m["duration"], 2), **m["stats"]}
+    _log(cb, "probing the final file", stage="probe")
+    oprobe = output_probe.run(final_path, storyboard=sb_final)  # independent: never feeds the notes loop
+    rule, draft_rule = best["report"]["rule_score"], passes[0]["report"]["rule_score"]
+    # which scene clips were reused from the content-hashed cache vs rendered, per pass
+    cache = {"passes": [{"pass": e["pass"],
+                         "cached": sorted(s for s, m in e["metas"].items() if m.get("cached")),
+                         "rendered": sorted(s for s, m in e["metas"].items() if not m.get("cached")),
+                         "render_seconds": {s: m.get("seconds_to_render") for s, m in e["metas"].items()
+                                            if not m.get("cached")}} for e in passes]}
+    qa = {"verdict": best["report"]["verdict"], "rule_score": rule, "draft_rule_score": draft_rule,
+          "score": rule, "draft_score": draft_rule,  # backward-compatible aliases of the rule scores
+          "rule_score_note": "critic rules; the same rules drive the auto-fixes. See output_probe for the "
+                             "independent check of the final file.",
+          "output_probe": oprobe, "passes": [
+              {"pass": e["pass"], "rule_score": e["report"]["rule_score"], "score": e["report"]["rule_score"],
+               "notes": e["report"]["notes"], "rerendered": e.get("rerendered", []), "loudness": e["loudness"]}
+              for e in passes],
+          "scenes": {sid: {"engine": m["engine"], "seconds": round(m["duration"], 2), "cached": bool(m.get("cached")),
+                           "seconds_to_render": m.get("seconds_to_render"), **m["stats"]}
                      for sid, m in best["metas"].items()},
-          "probe": probe(final_path), "loudness": best["loudness"],
+          "render_cache": cache, "probe": probe(final_path), "loudness": best["loudness"],
           "open_notes": [n for n in best["report"]["notes"] if not n["auto"]]}
     qa_p = os.path.join(out_dir, "qa_report.json")
     json.dump(qa, open(qa_p, "w"), ensure_ascii=False, indent=1)
     deliver["qa_report"] = qa_p
     res = {"ok": True, "mode": "final", **meta, "deliverables": deliver, "seconds": best["seconds"],
            "engines_used": sorted({s["engine"] for s in sb_final["scenes"]}), "language": sb_final["language"],
-           "aspect": sb_final["aspect"], "qa": {k: qa[k] for k in ("verdict", "score", "draft_score")},
+           "aspect": sb_final["aspect"],
+           "qa": {k: qa[k] for k in ("verdict", "rule_score", "draft_rule_score", "score", "draft_score")},
+           "output_probe": {k: oprobe.get(k) for k in ("pass", "failed", "checks", "error") if k in oprobe},
+           "scenes": {sid: {k: qa["scenes"][sid][k] for k in ("cached", "seconds_to_render")} for sid in qa["scenes"]},
            "open_notes": qa["open_notes"], "render_seconds": round(time.time() - t_start, 1),
            "voice_provider": sb_final["voice"].get("provider", "edge")}
     json.dump(res, open(os.path.join(out_dir, "result.json"), "w"), ensure_ascii=False, indent=1)

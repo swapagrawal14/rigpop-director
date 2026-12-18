@@ -101,8 +101,15 @@ rigpop-director engines fetch vidliboom      # install one of the external engin
    words per second, shot rhythm, loudness and true peak. It writes notes like
    `{"code": "NO_ACTING", "scene": "s03", "evidence": {...}, "fix": {"gestures": [...]}, "auto": true}`.
 4. **Re-render only the weak scenes** (content-hashed clip cache), re-join, re-check. Up to `max_passes`.
-5. **Return** the final cut, the before/after, the score history (draft 48 -> 100 in the English example) and
-   `open_notes`: things only the agent can fix ("this line is too dense, rewrite it shorter").
+5. **Return** the final cut, the before/after, the rule-score history (draft 48 -> 100 *rule score* in the English
+   example) and `open_notes`: things only the agent can fix ("this line is too dense, rewrite it shorter").
+
+The **rule score** (`qa.rule_score`; `qa.score` is kept as an alias) is 100 minus penalties from the critic's own
+rules, and the same rules drive the auto-fixes, so 48 -> 100 means "every rule the critic checks is now
+satisfied", not an independent quality grade. The independent check is **`output_probe`**: after the cut is
+final, `rigpop_director/probe.py` measures the delivered MP4 with ffmpeg/ffprobe only (black or blank frames,
+frozen frames, silence gaps, A/V duration drift, resolution/fps vs the storyboard) and reports pass/fail per
+check. It never feeds the auto-fix loop. Run it on any file: `python -m rigpop_director.probe final.mp4 storyboard.json`.
 
 ## 🧩 One studio, many engines
 
