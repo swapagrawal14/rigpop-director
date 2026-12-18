@@ -172,8 +172,10 @@ you don't have a Cartesia key). The 80-second demo: [`demo/demo.mp4`](demo/demo.
 
 ## 🧪 Tests
 
-`pytest -q` runs 39 tests, including real end-to-end renders with the offline voice, the MCP handshake, the HTTP
-API and the critic loop. CI installs ffmpeg and every Python dependency (numpy, pillow, opencv-headless,
+`pytest -q` runs 79 tests, including real end-to-end renders with the offline voice, the MCP handshake, the HTTP
+API and its token auth, scene-id and path-containment checks, the critic loop, a revise that must reuse cached
+scenes, and the independent output probe. `RIGPOP_LIVE=1 pytest -q -m live` adds live edge-tts voice tests
+(skipped by default because they need the network). CI installs ffmpeg and every Python dependency (numpy, pillow, opencv-headless,
 scipy, edge-tts).
 
 ## 🙏 Credits

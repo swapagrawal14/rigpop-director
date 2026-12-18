@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rigpop-director"
-version = "0.1.0"
+version = "0.2.0"
 description = "Agent-native video studio: an AI agent sends a script, gets back a finished animated MP4 (MCP, HTTP API, CLI)."
 readme = "README.md"
 license = { text = "MIT" }
@@ -32,3 +32,4 @@ rigpop_director = ["assets/**/*", "vendor/motion2d/*.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["live: needs the network (edge-tts); skipped unless RIGPOP_LIVE=1"]

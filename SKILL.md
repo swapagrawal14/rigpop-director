@@ -18,8 +18,9 @@ back the deliverables and anything it could not fix on its own (`open_notes`).
 3. `make_video(request | {storyboard})` -> `job_id`. Then `get_job(job_id, wait_seconds=60)` until `done`.
 4. Read `result.qa` (`draft_rule_score` -> `rule_score`; `draft_score`/`score` are aliases),
    `result.output_probe` (independent ffmpeg check of the final file, pass/fail per check),
-   `director_notes_md`, and `open_notes` (things only you can fix, such as "this line is too dense: rewrite shorter"). Fix them with `revise_video(job_id, patch)`;
-   unchanged scenes come from cache, so revisions are fast.
+   `director_notes_md`, and `open_notes` (things only you can fix, such as "this line is too dense: rewrite
+   shorter"). Fix them with `revise_video(job_id, patch)`; unchanged scenes come from cache
+   (`result.scenes[id].cached`), so revisions are fast.
 5. Deliver `deliverables.video` with `title`, `description`, `hashtags`, `deliverables.thumbnail`,
    `deliverables.captions` (SRT). `before_after.mp4` shows draft vs final side by side.
 
