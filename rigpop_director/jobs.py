@@ -12,6 +12,7 @@ import traceback
 import uuid
 
 from . import director
+from .safepath import safe_join
 from .errors import DirectorError
 
 HOME = os.environ.get("RIGPOP_HOME", os.path.abspath("rigpop-out"))
@@ -19,7 +20,8 @@ _LOCK = threading.Lock()
 
 
 def job_dir(job_id, home=None):
-    return os.path.join(home or HOME, "jobs", job_id)
+    """<home>/jobs/<job_id>, refusing any id that would resolve outside <home>/jobs."""
+    return safe_join(os.path.join(home or HOME, "jobs"), job_id, what="job_id")
 
 
 def _write(d, data):

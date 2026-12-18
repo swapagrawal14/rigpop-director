@@ -87,7 +87,9 @@ TOO_FAST, GENERIC_PROP, LOUDNESS, CLIPPING, OFF_TARGET_LENGTH (for you).
 Every error is `{code, severity, path, message, fix}`. Common ones: E_BRIEF_TOO_THIN (send narration, not a
 request; `fix.set.script` is a template), E_UNKNOWN_STYLE / E_UNKNOWN_CHARACTER / E_UNKNOWN_ENGINE
 (`fix.set` holds the closest match), E_ENGINE_UNAVAILABLE (`fix.run` installs it, `fix.or_set` falls back),
-E_LINE_TOO_LONG (`fix.split_into` gives the two halves), E_CARTESIA_NOT_CONFIGURED.
+E_LINE_TOO_LONG (`fix.split_into` gives the two halves), E_CARTESIA_NOT_CONFIGURED, E_BAD_SCENE_ID /
+E_DUPLICATE_SCENE_ID (scene ids are `^[a-z0-9][a-z0-9_-]{0,39}$`; `fix.set` holds a valid one),
+E_UNAUTHORIZED (HTTP: send `Authorization: Bearer <token>` when the server sets `RIGPOP_TOKEN`).
 
 ## Voices
 

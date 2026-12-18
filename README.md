@@ -70,6 +70,17 @@ curl -s localhost:8787/v1/jobs/<id>/revise -d '{"patch": {"s03": {"engine": "doo
 
 `GET /openapi.json`, `GET /llms.txt`, `GET /v1/engines|styles|characters|props|voices`.
 
+**Auth.** The server binds to `127.0.0.1` by default. Set `RIGPOP_TOKEN` and every route except `GET /` and
+`/llms.txt` needs `Authorization: Bearer $RIGPOP_TOKEN` (compared in constant time). It refuses to bind to any
+non-loopback address (`--host 0.0.0.0`) unless `RIGPOP_TOKEN` is set. Scene ids and job ids are validated
+(`^[a-z0-9][a-z0-9_-]{0,39}$` for scenes) and every clip and job file path is checked to stay inside its base
+directory.
+
+```bash
+RIGPOP_TOKEN=$(openssl rand -hex 24) rigpop-director serve --host 0.0.0.0
+curl -s -H "Authorization: Bearer $RIGPOP_TOKEN" host:8787/v1/jobs
+```
+
 ```bash
 rigpop-director lint request.json            # exit 2 + JSON errors with fixes
 rigpop-director storyboard request.json      # storyboard.json + contact sheet, no render

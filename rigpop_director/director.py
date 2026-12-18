@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 
 from . import __version__, audio as A, brief as B, catalog, critic, planner, tts
 from .errors import DirectorError, issue
+from .safepath import safe_join
 from .render import common as C
 from .render import cutout, doodle, whiteboard, external
 
@@ -130,7 +131,7 @@ def render_scene(sb, sc, v, W, H, clip_dir, cb=None):
         sc["prop_times"] = _prop_times(sc, v["words"])
     key = _hash(__version__, CODE_FP, sc, sb["fps"], W, H, sb.get("captions"), sb["language"], v["words"], v["duration"], os.path.basename(v["wav"]),
                 sb.get("seed"), sb["style"])
-    path = os.path.join(clip_dir, f"{sc['id']}-{key}.mp4")
+    path = safe_join(clip_dir, f"{sc['id']}-{key}.mp4", what=f"scene {sc['id']!r} clip")
     meta_p = path + ".json"
     if os.path.exists(path) and os.path.exists(meta_p):
         m = json.load(open(meta_p))
