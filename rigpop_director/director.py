@@ -137,6 +137,8 @@ def render_scene(sb, sc, v, W, H, clip_dir, cb=None):
     if os.path.exists(path) and os.path.exists(meta_p):
         m = json.load(open(meta_p))
         m["cached"] = True
+        m["first_render_seconds"] = m.get("seconds_to_render")  # what it cost when it was first rendered
+        m["seconds_to_render"] = 0.0
         return m
     ctx = scene_ctx(sb, sc, v, W, H)
     fn = ENGINE_FN.get(sc["engine"])
