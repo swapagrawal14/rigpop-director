@@ -7,7 +7,7 @@
 
 ## Interfaces
 - MCP (stdio): `python3 -m rigpop_director.mcp_server` - tools: guide, list_engines, list_styles, list_characters, list_props, lint_brief, storyboard, make_video, get_job, revise_video, list_jobs
-- HTTP: `rigpop-director serve` - POST /v1/lint, POST /v1/storyboard, POST /v1/videos, GET /v1/jobs/{id}?wait=60, GET /v1/jobs/{id}/files/{name}, POST /v1/jobs/{id}/revise, GET /openapi.json
+- HTTP: `rigpop-director serve` - POST /v1/lint, POST /v1/storyboard, POST /v1/videos, GET /v1/jobs/{id}?wait=60, GET /v1/jobs/{id}/files/{name}, POST /v1/jobs/{id}/revise, GET /openapi.json. If the server sets RIGPOP_TOKEN, send `Authorization: Bearer <token>` (only / and /llms.txt are public)
 - CLI: `rigpop-director make request.json -o out/`, `rigpop-director say "line 1" "line 2"`, `rigpop-director lint request.json`, `rigpop-director revoice out/ --voice cartesia`
 
 ## Minimal request

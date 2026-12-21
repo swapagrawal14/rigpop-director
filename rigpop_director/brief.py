@@ -1,4 +1,5 @@
 """Request normalisation + lint. Agents get every problem at once, each with a concrete fix."""
+import copy
 import difflib
 import os
 import re
@@ -9,6 +10,8 @@ from .errors import issue
 DEVANAGARI = re.compile(r"[\u0900-\u097F]")
 SENT_SPLIT = re.compile(r"(?<=[.!?।])\s+")
 LINE_RE = re.compile(r"^\s*([A-Za-z0-9_\-]+)\s*(?:\[([a-z0-9_\-]+)\])?\s*:\s*(.+)$")
+# Scene ids end up in file names (clip cache, job files), so they are a closed alphabet.
+SCENE_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 
 DEFAULTS = {
     "language": "auto", "aspect": "9:16", "engine": "auto", "style": "rigpop-pop", "characters": None,
@@ -23,6 +26,30 @@ TEMPLATE = [
     {"say": "Step three, if it's a how-to.", "engine": "whiteboard"},
     {"say": "Call to action: follow, save, or try it today.", "engine": "doodle"},
 ]
+
+
+def _suggest_id(sid, i):
+    s = re.sub(r"[^a-z0-9_-]+", "-", str(sid).lower()).strip("-_")[:40]
+    return s if s and SCENE_ID_RE.match(s) else f"s{i + 1:02d}"
+
+
+def scene_id_issues(scenes, prefix):
+    """One structured error per bad or duplicate scene id. `scenes` is a list of dicts; missing ids are fine
+    (the planner assigns s01, s02, ...)."""
+    out, seen = [], set()
+    for i, sc in enumerate(scenes or []):
+        if not isinstance(sc, dict) or sc.get("id") is None:
+            continue
+        sid, p = sc["id"], f"{prefix}[{i}].id"
+        if not isinstance(sid, str) or not SCENE_ID_RE.match(sid):
+            out.append(issue("E_BAD_SCENE_ID", f"scene id {sid!r} is not allowed: use 1-40 characters of a-z, 0-9, "
+                             "'_' or '-', starting with a letter or digit.", p,
+                             {"set": {p: _suggest_id(sid, i)}, "pattern": SCENE_ID_RE.pattern}))
+        elif sid in seen:
+            out.append(issue("E_DUPLICATE_SCENE_ID", f"scene id {sid!r} is used twice.", p,
+                             {"set": {p: f"{sid}-{i + 1}"[:40]}}))
+        seen.add(sid)
+    return out
 
 
 def words_of(text):
@@ -86,6 +113,7 @@ def normalize(req):
                                 {"allowed": sorted(known)}, "warning"))
 
     items = _script_items(req)
+    issues += scene_id_issues(items, "script")
     brief = (req.get("brief") or "").strip()
     if not items and brief:
         sents = [s.strip() for s in SENT_SPLIT.split(brief) if s.strip()]
@@ -203,6 +231,18 @@ def normalize(req):
 
 
 def lint(req):
+    sb = (req or {}).get("storyboard")
+    if sb is not None:  # an edited storyboard coming back from an agent
+        from .planner import validate_storyboard
+        sb = copy.deepcopy(sb)
+        if isinstance(sb, dict):  # same defaults the director fills in before rendering
+            for sc in sb.get("scenes") or []:
+                if isinstance(sc, dict):
+                    sc.setdefault("style", sb.get("style") or req.get("style") or DEFAULTS["style"])
+        errs = validate_storyboard(sb)
+        return {"ok": not errs, "errors": errs, "warnings": [],
+                "language": sb.get("language") if isinstance(sb, dict) else None, "estimated_seconds": None,
+                "scenes": len(sb.get("scenes") or []) if isinstance(sb, dict) else 0}
     norm, issues = normalize(req)
     errs = [i for i in issues if i["severity"] == "error"]
     return {"ok": not errs, "errors": errs, "warnings": [i for i in issues if i["severity"] != "error"],

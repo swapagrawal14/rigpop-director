@@ -7,7 +7,7 @@ It is a first cut. The director's-notes loop (critic.py) is what tightens it aft
 import re
 
 from . import catalog
-from .brief import words_of
+from .brief import scene_id_issues, words_of
 
 STEP_RE = re.compile(r"^\s*(step\s*\d+|\d+[.)]|first(ly)?|second(ly)?|third(ly)?|"
                      r"पहला|दूसरा|तीसरा|सबसे पहले|स्टेप)", re.I)
@@ -138,8 +138,12 @@ def validate_storyboard(sb):
     if not isinstance(sb, dict) or not isinstance(sb.get("scenes"), list) or not sb["scenes"]:
         return [issue("E_BAD_STORYBOARD", "storyboard needs a non-empty `scenes` list.", "storyboard.scenes")]
     chars = catalog.characters()
+    errs += scene_id_issues(sb["scenes"], "storyboard.scenes")
     for i, s in enumerate(sb["scenes"]):
         p = f"storyboard.scenes[{i}]"
+        if not isinstance(s, dict):
+            errs.append(issue("E_BAD_STORYBOARD", "each scene must be an object", p))
+            continue
         if not (s.get("say") or "").strip():
             errs.append(issue("E_EMPTY_LINE", "scene has nothing to say", p + ".say", {"remove": p}))
         if s.get("engine") not in catalog.ENGINES:

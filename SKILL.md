@@ -16,9 +16,11 @@ back the deliverables and anything it could not fix on its own (`open_notes`).
    JSON + a contact-sheet image (one still per scene). Show it, or check it yourself. Edit any scene field
    and set `"locked": true` on scenes the critic must not touch.
 3. `make_video(request | {storyboard})` -> `job_id`. Then `get_job(job_id, wait_seconds=60)` until `done`.
-4. Read `result.qa` (`draft_score` -> `score`), `director_notes_md`, and `open_notes` (things only you can fix,
-   such as "this line is too dense: rewrite shorter"). Fix them with `revise_video(job_id, patch)`;
-   unchanged scenes come from cache, so revisions are fast.
+4. Read `result.qa` (`draft_rule_score` -> `rule_score`; `draft_score`/`score` are aliases),
+   `result.output_probe` (independent ffmpeg check of the final file, pass/fail per check),
+   `director_notes_md`, and `open_notes` (things only you can fix, such as "this line is too dense: rewrite
+   shorter"). Fix them with `revise_video(job_id, patch)`; unchanged scenes come from cache
+   (`result.scenes[id].cached`), so revisions are fast.
 5. Deliver `deliverables.video` with `title`, `description`, `hashtags`, `deliverables.thumbnail`,
    `deliverables.captions` (SRT). `before_after.mp4` shows draft vs final side by side.
 
@@ -79,6 +81,10 @@ engine rhythm, words per second, loudness, true peak) and writes notes like:
 `auto: true` notes are applied and only those scenes re-render (up to `max_passes`, default 2).
 `auto: false` notes come back to you in `open_notes`.
 
+The penalties give `rule_score` (alias `score`). It is a rule score: the same rules drive the auto-fixes. For an
+independent check, read `output_probe` (black/blank frames, frozen frames, silence gaps, A/V drift, resolution and
+fps vs the storyboard; measured on the final MP4 with ffmpeg only, never used by the auto-fix loop).
+
 Codes: STATIC_SHOT, NO_ACTING, LONG_HOLD, CAPTION_OVERFLOW, HEADLINE_LONG, SAME_ENGINE_RUN, SOFT_HOOK (auto);
 TOO_FAST, GENERIC_PROP, LOUDNESS, CLIPPING, OFF_TARGET_LENGTH (for you).
 
@@ -87,7 +93,9 @@ TOO_FAST, GENERIC_PROP, LOUDNESS, CLIPPING, OFF_TARGET_LENGTH (for you).
 Every error is `{code, severity, path, message, fix}`. Common ones: E_BRIEF_TOO_THIN (send narration, not a
 request; `fix.set.script` is a template), E_UNKNOWN_STYLE / E_UNKNOWN_CHARACTER / E_UNKNOWN_ENGINE
 (`fix.set` holds the closest match), E_ENGINE_UNAVAILABLE (`fix.run` installs it, `fix.or_set` falls back),
-E_LINE_TOO_LONG (`fix.split_into` gives the two halves), E_CARTESIA_NOT_CONFIGURED.
+E_LINE_TOO_LONG (`fix.split_into` gives the two halves), E_CARTESIA_NOT_CONFIGURED, E_BAD_SCENE_ID /
+E_DUPLICATE_SCENE_ID (scene ids are `^[a-z0-9][a-z0-9_-]{0,39}$`; `fix.set` holds a valid one),
+E_UNAUTHORIZED (HTTP: send `Authorization: Bearer <token>` when the server sets `RIGPOP_TOKEN`).
 
 ## Voices
 

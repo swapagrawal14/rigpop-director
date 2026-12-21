@@ -5,7 +5,7 @@
                                          "env": {"RIGPOP_HOME": "/abs/path/rigpop-out"}}}}
 
 Long renders run as jobs: make_video returns a job_id at once; get_job long-polls (wait_seconds) and returns the
-deliverables, QA score and director's notes when done. Every failure is a machine-readable error with a fix.
+deliverables, QA (critic rule score + independent output probe) and director's notes when done. Every failure is a machine-readable error with a fix.
 """
 import base64
 import json
@@ -59,7 +59,7 @@ TOOLS = [
                                           "-> before/after. Returns job_id immediately; poll get_job.",
      "inputSchema": {"type": "object", "properties": {**REQ_PROPS, "wait_seconds": {
          "type": "number", "description": "block up to this long for the result (0-600, default 0)"}}}},
-    {"name": "get_job", "description": "Status, progress, and when done: deliverables, QA score, director's notes, open notes "
+    {"name": "get_job", "description": "Status, progress, and when done: deliverables, QA (rule_score from the critic, output_probe from ffmpeg), director's notes, open notes "
                                        "for you. wait_seconds long-polls.",
      "inputSchema": {"type": "object", "properties": {"job_id": {"type": "string"}, "wait_seconds": {"type": "number"}},
                      "required": ["job_id"]}},
